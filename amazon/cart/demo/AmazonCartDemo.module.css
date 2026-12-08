@@ -1,0 +1,9 @@
+/* Placeholder styles until amazon/tokens.css exists (next step). */
+.page {
+  padding: var(--shell-space-4);
+}
+
+.disclaimer {
+  margin: 0;
+  color: var(--shell-color-text-muted);
+}

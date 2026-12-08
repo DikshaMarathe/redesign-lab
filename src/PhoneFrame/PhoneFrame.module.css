@@ -1,0 +1,42 @@
+/* Real phone (or any narrow window): no frame, content fills the screen. */
+.stage {
+  min-height: 100dvh;
+}
+
+.device,
+.screen {
+  min-height: 100dvh;
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+}
+
+/* Computer: centred 390×844 phone frame; the screen scrolls inside it. */
+@media (min-width: 500px) {
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--shell-space-6) var(--shell-space-4);
+  }
+
+  .device {
+    min-height: 0;
+    padding: var(--shell-phone-bezel);
+    border-radius: var(--shell-phone-radius);
+    background: var(--shell-color-frame);
+  }
+
+  .screen {
+    width: var(--shell-phone-width);
+    height: var(--shell-phone-height);
+    min-height: 0;
+    overflow-y: auto;
+    border-radius: calc(var(--shell-phone-radius) - var(--shell-phone-bezel));
+    background: var(--shell-color-surface);
+    /* Makes position: fixed children (e.g. BottomNav, Toast) stick to the frame, not the window. */
+    transform: translateZ(0);
+  }
+}
