@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import AmazonCartDemo from '../amazon/cart/demo/AmazonCartDemo'
+import AmazonCartDemo from '../amazon-empty-cart-redesign/demo/AmazonCartDemo'
 
 /** Every redesign screen. Add one entry per screen; the home page and routes read from this list. */
 export type Redesign = {
@@ -10,5 +10,5 @@ export type Redesign = {
 }
 
 export const redesigns: Redesign[] = [
-  { app: 'Amazon', screen: 'Cart (empty)', path: '/amazon/cart', Page: AmazonCartDemo },
+  { app: 'Amazon', screen: 'Cart (empty)', path: '/amazon-empty-cart-redesign', Page: AmazonCartDemo },
 ]

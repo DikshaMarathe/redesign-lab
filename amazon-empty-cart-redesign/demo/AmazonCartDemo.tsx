@@ -1,12 +1,12 @@
 /*
-  Demo page for the Amazon cart redesign (/amazon/cart).
+  Demo page for the Amazon cart redesign (/amazon-empty-cart-redesign).
   Two views: "Screen" (the full redesigned screen) and "States" (every component's states).
   Switch with ?view=states or the demo controls.
 */
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { PhoneFrame } from '../../../src/PhoneFrame'
-import { DemoButton, DemoSwitch, DemoToggle } from '../../../src/DemoControls'
+import { PhoneFrame } from '../../src/PhoneFrame'
+import { DemoButton, DemoSwitch, DemoToggle } from '../../src/DemoControls'
 import { ButtonStates } from './states/ButtonStates'
 import { LayoutComponentsStates } from './states/LayoutComponentsStates'
 import { ToastStates } from './states/ToastStates'
@@ -15,7 +15,7 @@ import { SavedItemCardStates } from './states/SavedItemCardStates'
 import { WaysToSaveCardStates } from './states/WaysToSaveCardStates'
 import { ToastProvider } from '../components/Toast'
 import { CartScreen } from './CartScreen'
-import '../../tokens.css'
+import '../tokens.css'
 import styles from './AmazonCartDemo.module.css'
 
 type View = 'screen' | 'states'

@@ -1,6 +1,6 @@
 /*
   The full redesigned Amazon cart screen (empty cart).
-  Layout (amazon/cart/CLAUDE.md): AppHeader → EmptyCartState → WaysToSaveCard → Saved for later →
+  Layout (amazon-empty-cart-redesign/CLAUDE.md): AppHeader → EmptyCartState → WaysToSaveCard → Saved for later →
   Pick up where you left off → BottomNav (fixed). 32px between sections, 16px side margins.
 
   Taps that would leave this screen (Home, product page, Compare, See all, Prime, Visa)

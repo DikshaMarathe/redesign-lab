@@ -1,12 +1,12 @@
 /*
   After `vite build`: give every route its own index.html so GitHub Pages serves
-  direct links (e.g. /amazon/cart) with status 200, not 404. Link previews (LinkedIn)
+  direct links (e.g. /amazon-empty-cart-redesign) with status 200, not 404. Link previews (LinkedIn)
   need the 200. 404.html is the fallback for any other path.
   Add a line here for each new redesign screen (same paths as src/redesigns.ts).
 */
 import { copyFileSync, mkdirSync } from 'node:fs'
 
-const routes = ['amazon/cart']
+const routes = ['amazon-empty-cart-redesign']
 
 for (const route of routes) {
   mkdirSync(`dist/${route}`, { recursive: true })

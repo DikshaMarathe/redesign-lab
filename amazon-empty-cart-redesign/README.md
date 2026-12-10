@@ -8,7 +8,7 @@
 
 | Before | After |
 | :---: | :---: |
-| ![Original Amazon empty cart screen](../../imgs/amazon%20empty%20cart%20old.png) | ![Redesigned Amazon empty cart screen](../../imgs/amazon%20empty%20cart%20redesigned.png) |
+| ![Original Amazon empty cart screen](../imgs/amazon%20empty%20cart%20old.png) | ![Redesigned Amazon empty cart screen](../imgs/amazon%20empty%20cart%20redesigned.png) |
 
 ## What changed and why
 
@@ -25,7 +25,7 @@
 
 ## Components
 
-Each component is a React + TypeScript folder you can copy into your own project, along with [../tokens.css](../tokens.css) for colors, spacing and fonts.
+Each component is a React + TypeScript folder you can copy into your own project, along with [tokens.css](tokens.css) for colors, spacing and fonts.
 
 | Component | What it does | Code |
 | --- | --- | --- |
@@ -42,11 +42,11 @@ Each component is a React + TypeScript folder you can copy into your own project
 ## How to use a component
 
 1. Copy the component's folder (for example [components/ProductCard](components/ProductCard)) into your project.
-2. Copy [../tokens.css](../tokens.css) and import it once, at the root of your app.
+2. Copy [tokens.css](tokens.css) and import it once, at the root of your app.
 3. Import the component and use it. Each component file starts with a short usage example.
 
 Built with React, TypeScript and CSS Modules. Mobile-first, designed at 390px wide. Accessible: keyboard focus, screen-reader labels, reduced-motion support.
 
 ## Credits
 
-Designed in Figma and built by Diksha Marathe. Code released under the [MIT License](../../LICENSE).
+Designed in Figma and built by Diksha Marathe. Code released under the [MIT License](../LICENSE).
