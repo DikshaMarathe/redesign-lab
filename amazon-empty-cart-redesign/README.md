@@ -2,7 +2,7 @@
 
 > **Unofficial redesign concept.** Not affiliated with, endorsed by or connected to Amazon. Product names and photos are used for illustration only.
 
-**Try it live →** Best viewed on a phone.
+**[Try it live →](https://dikshamarathe.github.io/redesign-lab/amazon-empty-cart-redesign/)** Best viewed on a phone.
 
 ## Before and after
 
