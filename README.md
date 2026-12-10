@@ -6,17 +6,16 @@ Small design fixes that make popular apps easier to use, each redesigned in Figm
 
 ## How to browse
 
-Each app has its own folder, and each redesigned screen has a folder inside it:
+Each redesign has its own folder, named after the app and screen (for example [amazon-empty-cart-redesign](amazon-empty-cart-redesign)):
 
 ```
-<app>/
+<app>-<screen>-redesign/
+  README.md         before and after, what changed and why, live demo link
   tokens.css        colors, spacing and fonts for that app
-  <screen>/
-    README.md       before and after, what changed and why, live demo link
-    components/     the React components, ready to copy
+  components/       the React components, ready to copy
 ```
 
-Open any screen's folder and start with its README.
+Open any redesign's folder and start with its README.
 
 ## How each redesign works
 
