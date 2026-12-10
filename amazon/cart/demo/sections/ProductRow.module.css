@@ -1,0 +1,65 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* Edge to edge so cards scroll under the side margins; snaps each card to the 16px margin. */
+.row {
+  display: flex;
+  gap: var(--space-12);
+  /* 4px above/below gives focus rings room; the negative margin keeps Figma's spacing. */
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-16));
+  padding: var(--space-4) var(--space-16);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-16);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.error {
+  margin: 0;
+  font: var(--text-body-regular);
+  color: var(--color-text-secondary);
+}
+
+/* A link, not a new button: text style, 44px tap area. */
+.retry {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-text-link);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.retry::after {
+  content: '';
+  position: absolute;
+  inset: -12px calc(-1 * var(--space-8));
+}
+
+.retry:focus {
+  outline: none;
+}
+
+.retry:focus-visible {
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 0 0 2px var(--color-bg-page),
+    0 0 0 4px var(--color-focus-ring);
+}

@@ -1,0 +1,92 @@
+/*
+  Collapse: a one-row grid whose row animates 1fr → 0fr (height to zero) while the
+  content shrinks, slides left and fades. Used for each card and for the whole section.
+*/
+.collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 300ms ease-out;
+}
+
+.inner {
+  min-height: 0;
+  overflow: hidden;
+  /* Room so focus rings at the edges aren't clipped. */
+  margin: -4px;
+  padding: 4px;
+}
+
+.collapse > .inner > * {
+  transition:
+    transform 300ms ease-out,
+    opacity 300ms ease-out;
+}
+
+.collapsed {
+  grid-template-rows: 0fr;
+  transition-timing-function: ease-in;
+}
+
+.collapsed > .inner > * {
+  transform: translateX(-24px) scale(0.96);
+  opacity: 0;
+  transition-timing-function: ease-in;
+}
+
+/* When the whole section collapses, the page gap after it (--section-gap) closes too, without a jump. */
+.sectionCollapse {
+  transition:
+    grid-template-rows 300ms ease-out,
+    margin-bottom 300ms ease-out;
+}
+
+.sectionCollapse.collapsed {
+  margin-bottom: calc(-1 * var(--section-gap, 0px));
+  transition-timing-function: ease-in;
+}
+
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.heading:focus {
+  outline: none;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 12px between cards lives inside each collapsing item, so it collapses with the card. */
+.slot {
+  padding-bottom: var(--space-12);
+}
+
+.list > li:last-child .slot {
+  padding-bottom: 0;
+}
+
+/* Reduced motion: no collapse, slide or shrink — fade only, then the space closes at once. */
+@media (prefers-reduced-motion: reduce) {
+  .sectionCollapse.collapsed {
+    margin-bottom: 0;
+  }
+
+  .collapse,
+  .collapsed {
+    grid-template-rows: 1fr;
+    transition: none;
+  }
+
+  .collapsed > .inner > * {
+    transform: none;
+  }
+
+  .collapse > .inner > * {
+    transition: opacity 300ms ease-out;
+  }
+}

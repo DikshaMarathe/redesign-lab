@@ -5,6 +5,7 @@
 :root {
   --shell-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --shell-font-size-xl: 1.75rem;
+  --shell-font-size-sm: 0.875rem;
   --shell-color-bg: #f2f2f4;
   --shell-color-surface: #ffffff;
   --shell-color-text: #111111;
@@ -12,13 +13,16 @@
   --shell-color-border: #d6d6dc;
   --shell-color-focus: #1a5fd6;
   --shell-color-frame: #1c1c1e;
+  --shell-space-1: 4px;
   --shell-space-2: 8px;
   --shell-space-3: 12px;
   --shell-space-4: 16px;
   --shell-space-6: 32px;
   --shell-radius: 12px;
+  --shell-radius-sm: 8px;
   --shell-page-width: 640px;
   --shell-phone-width: 390px;
+  --shell-controls-width: 220px;
   --shell-phone-height: 844px;
   --shell-phone-radius: 48px;
   --shell-phone-bezel: 12px;

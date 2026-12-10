@@ -1,0 +1,44 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.title {
+  margin: 0;
+  font: var(--text-heading-section);
+  color: var(--color-text-primary);
+}
+
+/* Looks like text; the tap area is extended to 44px tall without changing the layout. */
+.link {
+  position: relative;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--text-body-regular);
+  color: var(--color-text-link);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: -12px calc(-1 * var(--space-8));
+}
+
+.link:focus {
+  outline: none;
+}
+
+.link:focus-visible {
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 0 0 2px var(--color-bg-page),
+    0 0 0 4px var(--color-focus-ring);
+}

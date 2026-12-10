@@ -1,0 +1,191 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  flex-shrink: 0;
+  width: 168px;
+  height: 330px;
+  border-radius: var(--radius-md);
+  transition: filter 100ms ease-out;
+}
+
+/* Pressed: whole card dims slightly. */
+.pressed {
+  filter: brightness(0.94);
+}
+
+/* The "open product" button covers the card; Add to cart sits above it. */
+.open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.open:focus {
+  outline: none;
+}
+
+/* Focus: ring around the card (then Tab moves to the button's own ring). */
+.open:focus-visible,
+.focus .open {
+  box-shadow:
+    0 0 0 2px var(--color-bg-page),
+    0 0 0 4px var(--color-focus-ring);
+}
+
+.photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+  color: var(--color-text-secondary);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.imageLoaded {
+  opacity: 1;
+}
+
+.outOfStock .photo > .image {
+  opacity: 0;
+}
+
+.outOfStock .photo > .imageLoaded {
+  opacity: 0.5;
+}
+
+.missingIcon {
+  width: 24px;
+  height: 24px;
+}
+
+/* In Figma the info block is 110px and its last line runs slightly into the gap; not clipped. */
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+.title {
+  margin: 0;
+  font: var(--text-body-regular);
+  color: var(--color-text-primary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  white-space: nowrap;
+}
+
+.star {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.ratingValue {
+  font: var(--text-label);
+  color: var(--color-text-primary);
+}
+
+.ratingCount {
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+/* Fixed height so the badge's space is kept on regular cards. */
+.price {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 26px;
+  white-space: nowrap;
+}
+
+.priceValue {
+  font: var(--text-price-medium);
+  color: var(--color-text-primary);
+}
+
+.badge {
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-badge-deal-bg);
+  font: var(--text-label);
+  color: var(--color-text-on-deal);
+}
+
+.meta {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lowStock {
+  color: var(--color-text-deal);
+}
+
+/* Button pinned to the bottom, full width, above the open-product button. */
+.action {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Loading placeholder */
+.skeleton .photo,
+.bone {
+  background: var(--color-bg-divider);
+}
+
+.bone {
+  display: block;
+  height: 14px;
+  border-radius: var(--radius-sm);
+}
+
+.boneLarge {
+  height: 20px;
+}
+
+.boneButton {
+  height: 36px;
+  border-radius: var(--radius-pill);
+}

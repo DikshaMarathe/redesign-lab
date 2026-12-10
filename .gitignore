@@ -1,5 +1,24 @@
-node_modules
-dist
+# Downloaded libraries and build output
+node_modules/
+dist/
+build/
+.vite/
+
+# Secrets and local settings
+.env
+.env.*
 *.local
+.claude/
+
+# System and editor clutter
 .DS_Store
-.vite
+.vscode/
+*.log
+
+# Your private working files
+PROMPTS.md
+CLAUDE.md
+**/CLAUDE.md
+**/specs/
+amazon/cart/TEST-CHECKLIST.md
+amazon/cart/CODE-WALKTHROUGH.md

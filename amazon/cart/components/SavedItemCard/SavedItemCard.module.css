@@ -1,0 +1,242 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-page);
+}
+
+.content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+/* ---------- Photo ---------- */
+.photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 104px;
+  height: 104px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+  color: var(--color-text-secondary);
+}
+
+.photoButton {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 100ms ease-out;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.imageLoaded {
+  opacity: 1;
+}
+
+.unavailable .image {
+  opacity: 0;
+}
+
+.unavailable .imageLoaded {
+  opacity: 0.5;
+}
+
+.missingIcon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Pressed (photo or title): that area dims slightly. */
+.pressed {
+  filter: brightness(0.94);
+}
+
+.title.pressed {
+  filter: none;
+  opacity: 0.7;
+}
+
+/* ---------- Info ---------- */
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.titleHeading {
+  margin: 0;
+  font: inherit;
+}
+
+.title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: var(--text-body-regular);
+  color: var(--color-text-primary);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 100ms ease-out;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-bg-page),
+    0 0 0 4px var(--color-focus-ring);
+}
+
+.info p {
+  margin: 0;
+}
+
+.secondary {
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.priceDropped {
+  font: var(--text-small);
+  color: var(--color-text-success);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  white-space: nowrap;
+}
+
+.priceValue {
+  font: var(--text-price-medium);
+  color: var(--color-text-primary);
+}
+
+.status {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  white-space: nowrap;
+}
+
+.inStock {
+  font: var(--text-label);
+  color: var(--color-text-success);
+}
+
+.problem {
+  font: var(--text-label);
+  color: var(--color-text-deal);
+}
+
+.dot {
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.returns {
+  font: var(--text-small);
+  color: var(--color-text-link);
+}
+
+/* ---------- Actions (Figma instance overrides) ---------- */
+.actions {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+/* Delete: tertiary icon-only, 38×38 with a gray outline. */
+.actions .delete {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0;
+  border-color: var(--color-button-secondary-border);
+}
+
+.actions .delete::after {
+  inset: -3px;
+}
+
+/* Compare: secondary with 12px side padding, 38px tall. */
+.actions .compare {
+  min-height: 38px;
+  padding-inline: calc(var(--space-12) - 1px);
+}
+
+.actions .compare::after {
+  inset: -3px 0;
+}
+
+/* Move to cart fills the remaining width. */
+.actions .moveToCart {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Loading placeholder ---------- */
+.skeleton .photo,
+.bone {
+  background: var(--color-bg-divider);
+}
+
+.bone {
+  display: block;
+  height: 14px;
+  border-radius: var(--radius-sm);
+}
+
+.boneLarge {
+  height: 20px;
+}
+
+.boneRound {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+}
+
+.bonePill {
+  width: 92px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+}
+
+.boneFill {
+  flex: 1;
+  height: 36px;
+}

@@ -1,0 +1,105 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-page);
+}
+
+.title {
+  margin: 0;
+  font: var(--text-heading-h2);
+  color: var(--color-text-primary);
+}
+
+/*
+  Whole row is one tap target. Negative margin + equal padding gives the pressed
+  background and focus ring some room without changing the layout from Figma.
+*/
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: calc(100% + 2 * var(--space-8));
+  margin: calc(-1 * var(--space-8));
+  padding: var(--space-8);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 100ms ease-out;
+}
+
+/* Row pressed: background turns light gray. */
+.pressed {
+  background-color: var(--color-button-tertiary-bg-pressed);
+}
+
+.row:focus {
+  outline: none;
+}
+
+.row:focus-visible,
+.focus {
+  box-shadow:
+    0 0 0 2px var(--color-bg-page),
+    0 0 0 4px var(--color-focus-ring);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-subtle);
+}
+
+/* Styled text, not the Prime logo. */
+.primeWordmark {
+  font: var(--text-body-bold);
+  color: var(--color-brand-prime);
+}
+
+.logoIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rowTitle {
+  font: var(--text-body-bold);
+  color: var(--color-text-primary);
+}
+
+.rowLink {
+  font: var(--text-small);
+  color: var(--color-text-link);
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--color-bg-divider);
+}
