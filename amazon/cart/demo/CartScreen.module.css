@@ -1,0 +1,23 @@
+.screen {
+  min-height: 100%;
+  background: var(--color-bg-page);
+  /* Toasts float just above the bottom nav. */
+  --toast-bottom: calc(var(--bottom-nav-height) + var(--space-16));
+}
+
+/* 24px top, 32px between sections, 16px side margins; bottom padding clears the fixed nav. */
+.content {
+  display: flex;
+  flex-direction: column;
+  --section-gap: var(--space-32);
+  gap: var(--section-gap);
+  padding: var(--space-24) var(--space-16) calc(var(--bottom-nav-height) + var(--space-24));
+}
+
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+}

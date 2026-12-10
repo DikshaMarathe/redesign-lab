@@ -1,0 +1,164 @@
+/*
+  Amazon design tokens — generated from the Figma file "UX Improvements"
+  (variables: Primitives, Color, Spacing, Radius & Stroke; plus text styles).
+  Naming: Figma `color/text/primary` → `--color-text-primary`.
+
+  Tokens are scoped to [data-app='amazon'] so they don't clash with other apps' tokens.
+  Usage: put data-app="amazon" on the root element of every Amazon demo page.
+
+  Font: Amazon Ember isn't public, so Inter stands in (as in the Figma text styles).
+  Swap the font by changing --font-family only.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+[data-app='amazon'] {
+  /* ---------- Primitives ---------- */
+  --ink: #0f1111;
+  --gray-900: #232f3e;
+  --gray-700: #565959;
+  --gray-500: #888c8c;
+  --gray-300: #d5d9d9;
+  --gray-100: #eaeded;
+  --gray-50: #f7f8f8;
+  --white: #ffffff;
+  --yellow-400: #ffd814;
+  --yellow-500: #f7ca00;
+  --green-900: #1c4532;
+  --green-700: #2e6a4b;
+  --green-success: #007600;
+  --blue-link: #2162a1;
+  --blue-prime: #1a98ff;
+  --blue-200: #9cd3ff;
+  --red-deal: #cc0c39;
+  --red-50: #fcebee;
+  --orange-star: #de7921;
+
+  /* ---------- Color (Light) ---------- */
+  --color-bg-page: var(--white);
+  --color-bg-subtle: var(--gray-50);
+  --color-bg-divider: var(--gray-100);
+
+  --color-header-bg-start: var(--green-900);
+  --color-header-bg-end: var(--green-700);
+
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--gray-700);
+  --color-text-link: var(--blue-link);
+  --color-text-success: var(--green-success);
+  --color-text-deal: var(--red-deal);
+  --color-text-on-dark: var(--white);
+  --color-text-on-deal: var(--white);
+
+  --color-button-primary-bg: var(--yellow-400);
+  --color-button-primary-bg-pressed: var(--yellow-500);
+  --color-button-secondary-bg: var(--white);
+  --color-button-secondary-bg-pressed: var(--gray-100);
+  --color-button-secondary-border: var(--gray-500);
+  --color-button-secondary-border-pressed: var(--gray-700);
+  --color-button-tertiary-text: var(--gray-700);
+  --color-button-tertiary-bg-pressed: var(--gray-100);
+
+  --color-badge-deal-bg: var(--red-deal);
+  --color-badge-deal-subtle-bg: var(--red-50);
+
+  --color-rating-star: var(--orange-star);
+  --color-border-default: var(--gray-300);
+  --color-icon-default: var(--ink);
+  --color-brand-prime: var(--blue-prime);
+  --color-focus-ring: var(--blue-link);
+
+  --color-toast-bg: var(--gray-900);
+  --color-toast-text: var(--white);
+  --color-toast-action: var(--blue-200);
+
+  --color-spinner: var(--ink);
+
+  /* ---------- Spacing ---------- */
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---------- Typography ---------- */
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /*
+    Text styles. Each has its parts plus a `font` shorthand:
+      font: var(--text-body-regular);
+    Letter spacing is 0 for every style.
+  */
+  /* Heading/Section — Inter Bold 20/26 */
+  --text-heading-section-size: 20px;
+  --text-heading-section-line-height: 26px;
+  --text-heading-section-weight: var(--font-weight-bold);
+  --text-heading-section: var(--text-heading-section-weight) var(--text-heading-section-size) / var(--text-heading-section-line-height) var(--font-family);
+
+  /* Heading/H2 — Inter Bold 18/24 */
+  --text-heading-h2-size: 18px;
+  --text-heading-h2-line-height: 24px;
+  --text-heading-h2-weight: var(--font-weight-bold);
+  --text-heading-h2: var(--text-heading-h2-weight) var(--text-heading-h2-size) / var(--text-heading-h2-line-height) var(--font-family);
+
+  /* Body/Regular — Inter Regular 15/20 */
+  --text-body-regular-size: 15px;
+  --text-body-regular-line-height: 20px;
+  --text-body-regular-weight: var(--font-weight-regular);
+  --text-body-regular: var(--text-body-regular-weight) var(--text-body-regular-size) / var(--text-body-regular-line-height) var(--font-family);
+
+  /* Body/Bold — Inter Semi Bold 15/20 (named "Bold" in Figma, weight is Semi Bold) */
+  --text-body-bold-size: 15px;
+  --text-body-bold-line-height: 20px;
+  --text-body-bold-weight: var(--font-weight-semibold);
+  --text-body-bold: var(--text-body-bold-weight) var(--text-body-bold-size) / var(--text-body-bold-line-height) var(--font-family);
+
+  /* Small — Inter Regular 13/18 */
+  --text-small-size: 13px;
+  --text-small-line-height: 18px;
+  --text-small-weight: var(--font-weight-regular);
+  --text-small: var(--text-small-weight) var(--text-small-size) / var(--text-small-line-height) var(--font-family);
+
+  /* Label — Inter Semi Bold 13/16 */
+  --text-label-size: 13px;
+  --text-label-line-height: 16px;
+  --text-label-weight: var(--font-weight-semibold);
+  --text-label: var(--text-label-weight) var(--text-label-size) / var(--text-label-line-height) var(--font-family);
+
+  /* Button — Inter Medium 15/20 */
+  --text-button-size: 15px;
+  --text-button-line-height: 20px;
+  --text-button-weight: var(--font-weight-medium);
+  --text-button: var(--text-button-weight) var(--text-button-size) / var(--text-button-line-height) var(--font-family);
+
+  /* Price/Large — Inter Bold 22/26 */
+  --text-price-large-size: 22px;
+  --text-price-large-line-height: 26px;
+  --text-price-large-weight: var(--font-weight-bold);
+  --text-price-large: var(--text-price-large-weight) var(--text-price-large-size) / var(--text-price-large-line-height) var(--font-family);
+
+  /* Price/Medium — Inter Bold 18/22 */
+  --text-price-medium-size: 18px;
+  --text-price-medium-line-height: 22px;
+  --text-price-medium-weight: var(--font-weight-bold);
+  --text-price-medium: var(--text-price-medium-weight) var(--text-price-medium-size) / var(--text-price-medium-line-height) var(--font-family);
+
+  /* Base text for anything inside an Amazon page. */
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+}
