@@ -87,7 +87,7 @@
 
 .rowLink {
   font: var(--text-small);
-  color: var(--color-text-link);
+  color: var(--color-text-secondary);
 }
 
 .chevron {
