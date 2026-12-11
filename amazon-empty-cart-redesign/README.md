@@ -17,7 +17,7 @@
 | Product cards change height with their content, so buttons don't line up | Every card has the same size, with the button pinned to the bottom |
 | Ratings take a full row of large stars plus the exact count | One compact line: ★ 4.6 (2.7k) |
 | The price block stacks four lines: discount, price, unit price, "Typical" price | Two lines: price with a discount badge, then the old price and unit price |
-| Prime and Visa promos fill half the first screen, before anything the user came for | Both move into one "Ways to save money and time" card at the bottom |
+| Prime and Visa promos fill half the first screen, before anything the user came for | Both move into one "Ways to save money and time" card |
 | The Visa banner says "pay $0.00 $0.00 for this order" on an empty cart | The confusing price comparison is removed |
 | The empty-cart message blends into the promos, and its only action is a text link | It gets its own container and a "Continue shopping" button |
 | Saved items sit below recommendations, though they matter more to the user | "Saved for later" moves above recommendations |
