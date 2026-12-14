@@ -4,12 +4,6 @@
 
 **[Try it live →](https://dikshamarathe.github.io/redesign-lab/amazon-empty-cart-redesign/)** Best viewed on a phone.
 
-## Before and after
-
-| Before | After |
-| :---: | :---: |
-| ![Original Amazon empty cart screen](../imgs/old%20design.png) | ![Redesigned Amazon empty cart screen](../imgs/amazon%20empty%20cart%20redesigned.png) |
-
 ## What changed and why
 
 | Problem in the original | What the redesign does |
