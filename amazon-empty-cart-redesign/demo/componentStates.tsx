@@ -168,7 +168,7 @@ const productCard: ComponentEntry = {
       cells: [
         productCell('Long title', {
           ...regular,
-          title: 'Kraft Gift Boxes with Lids, 20 Pack, 8x8x4 Inches, Brown Paper Boxes for Gifts',
+          title: 'Niagara Spray Starch, Heavy Finish, 20 oz Can, Pack of 2, for Crisp Ironing',
         }),
         productCell('Missing image', { ...regular, imageSrc: undefined }),
         productCell('No rating yet', { ...regular, rating: undefined, reviewCount: undefined }),

@@ -1,6 +1,6 @@
 /* Placeholder content from Figma ("Pick up where you left off" row on the full screen). */
 import giftBags from './assets/gift-bags.png'
-import kraftGiftBoxes from './assets/kraft-gift-boxes.png'
+import niagaraSprayStarch from './assets/niagara-spray-starch.png'
 
 export type Product = {
   id: string
@@ -29,20 +29,20 @@ export const recommendedProducts: Product[] = [
     reviewCount: 2731,
   },
   {
-    id: 'kraft-gift-boxes',
-    title: 'Kraft Gift Boxes',
-    imageSrc: kraftGiftBoxes,
-    price: '$14.99',
-    unitPrice: '$1.25/count',
+    id: 'niagara-spray-starch',
+    title: 'Niagara Spray Starch',
+    imageSrc: niagaraSprayStarch,
+    price: '$7.99',
+    unitPrice: '$0.4/ounce',
     rating: 4.6,
     reviewCount: 2731,
   },
   {
-    id: 'kraft-gift-boxes-2',
-    title: 'Kraft Gift Boxes',
-    imageSrc: kraftGiftBoxes,
-    price: '$14.99',
-    unitPrice: '$1.25/count',
+    id: 'niagara-spray-starch-2',
+    title: 'Niagara Spray Starch',
+    imageSrc: niagaraSprayStarch,
+    price: '$7.99',
+    unitPrice: '$0.4/ounce',
     rating: 4.7,
     reviewCount: 2100,
   },
