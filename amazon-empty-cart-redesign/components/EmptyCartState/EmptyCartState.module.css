@@ -1,3 +1,5 @@
+/* EmptyCartState styles. This component has no states, so there are no state classes here. */
+
 .container {
   display: flex;
   flex-direction: column;

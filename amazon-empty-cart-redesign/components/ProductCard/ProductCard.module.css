@@ -1,3 +1,9 @@
+/*
+  ProductCard styles. States are classes added by ProductCard.tsx:
+  .pressed (finger down), .focus / :focus-visible (keyboard), .outOfStock, .imageLoaded (photo arrived),
+  .skeleton (placeholder while loading).
+*/
+
 .card {
   position: relative;
   display: flex;
@@ -10,7 +16,7 @@
   transition: filter 100ms ease-out;
 }
 
-/* Pressed: whole card dims slightly. */
+/* State: pressed. Added while a finger is down on the card: the whole card dims slightly. */
 .pressed {
   filter: brightness(0.94);
 }
@@ -33,7 +39,7 @@
   outline: none;
 }
 
-/* Focus: ring around the card (then Tab moves to the button's own ring). */
+/* State: focus. Keyboard only: a ring around the card (then Tab moves to the button's own ring). */
 .open:focus-visible,
 .focus .open {
   box-shadow:
@@ -55,6 +61,7 @@
   color: var(--color-text-secondary);
 }
 
+/* State: image loading. The photo starts invisible on the gray box... */
 .image {
   position: absolute;
   inset: 0;
@@ -65,10 +72,12 @@
   transition: opacity 200ms ease-out;
 }
 
+/* ...and fades in when it has downloaded (ProductCard.tsx adds .imageLoaded). */
 .imageLoaded {
   opacity: 1;
 }
 
+/* State: out of stock. The photo is shown at half strength. */
 .outOfStock .photo > .image {
   opacity: 0;
 }
@@ -77,6 +86,7 @@
   opacity: 0.5;
 }
 
+/* State: missing image. A small picture icon in the middle of the gray box. */
 .missingIcon {
   width: 24px;
   height: 24px;
@@ -140,6 +150,7 @@
   color: var(--color-text-primary);
 }
 
+/* Deal cards only: the red discount badge. */
 .badge {
   padding: var(--space-2) var(--space-8);
   border-radius: var(--radius-pill);
@@ -157,6 +168,7 @@
   text-overflow: ellipsis;
 }
 
+/* State: low stock. "Only N left" in red. */
 .lowStock {
   color: var(--color-text-deal);
 }
@@ -169,7 +181,7 @@
   flex-direction: column;
 }
 
-/* Loading placeholder */
+/* State: placeholder (loading). Gray blocks stand in for the photo, text and button until data arrives. */
 .skeleton .photo,
 .bone {
   background: var(--color-bg-divider);

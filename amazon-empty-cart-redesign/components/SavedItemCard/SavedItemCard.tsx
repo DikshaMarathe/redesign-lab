@@ -16,6 +16,29 @@
       onMoveToCart={() => api.moveToCart(id)}   // returns a Promise; button shows loading until it settles
     />
     <SavedItemCard loading />
+
+  Kinds of card (set by the data passed in):
+  - Social proof:  socialProof, e.g. "1K+ bought in past month", on the line under the title.
+  - Price dropped: priceChange down. That line reads "Price dropped $5 since you saved it" in green.
+  - Price went up: priceChange up. That line reads "Price went up $3 since you saved it" in gray.
+  - Low stock:     stockLeft. "Only N left" in red replaces "In Stock".
+  - Unavailable:   unavailable. "Currently unavailable" in red, the photo fades, and Move to cart is
+                   disabled. Delete still works.
+
+  States (what the card is doing):
+  - Placeholder (loading): loading is passed. Gray blocks stand in for the photo, text and buttons
+                   until the item data arrives.
+  - Image loading: the data is here but the photo hasn't downloaded yet. The gray photo box shows,
+                   then the photo fades in.
+  - Missing image: there is no photo, or it failed to load. A small picture icon shows instead.
+  - Default:       everything loaded; nothing is happening.
+  - Pressed photo: a finger is down on the photo. The photo dims slightly.
+  - Pressed title: a finger is down on the title. The title fades slightly.
+  - Focus:         the title was reached with the keyboard (Tab). A blue ring appears around it.
+                   (The buttons have their own focus ring, from Button.)
+  - Moving:        Move to cart was tapped. The button shows a spinner until the parent's request finishes.
+  Removing the card, the toast and Undo are handled by the list around it (SavedForLater.tsx).
+  There is no hover state: the design is mobile only.
 */
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Button } from '../Button'
@@ -51,10 +74,12 @@ type LoadedProps = {
 export type SavedItemCardProps = LoadedProps | { loading: true }
 
 export function SavedItemCard(props: SavedItemCardProps) {
+  // Placeholder state: while loading, show the gray placeholder card instead of the item.
   if (props.loading) return <SavedItemCardSkeleton />
   return <LoadedCard {...props} />
 }
 
+// Placeholder state: gray blocks the same size as the real card, so nothing jumps when the data arrives.
 function SavedItemCardSkeleton() {
   return (
     <div className={`${styles.card} ${styles.skeleton}`} aria-busy="true" aria-label="Loading saved item">
@@ -77,12 +102,16 @@ function SavedItemCardSkeleton() {
   )
 }
 
+// Pressed state for one tappable area (the photo or the title).
 function usePress() {
+  // True while a finger is down on that area.
   const [pressed, setPressed] = useState(false)
+  // The area will change its state back to default (finger lifted, slid off, or the touch was cancelled).
   const release = () => setPressed(false)
   return {
     pressed,
     handlers: {
+      // Finger down: the area will change its state to pressed (right-clicks are ignored).
       onPointerDown: (e: PointerEvent) => {
         if (e.pointerType !== 'mouse' || e.button === 0) setPressed(true)
       },
@@ -94,9 +123,13 @@ function usePress() {
 }
 
 function LoadedCard(p: LoadedProps) {
+  // Photo state: loading (gray box), loaded (photo shown) or missing (picture icon).
+  // Starts as loading if there is a photo, or missing if there isn't.
   const [image, setImage] = useState<'loading' | 'loaded' | 'missing'>(p.imageSrc ? 'loading' : 'missing')
+  // Moving state: true while Move to cart is waiting for the parent's request.
   const [moving, setMoving] = useState(false)
   const mounted = useRef(true)
+  // Pressed state for the photo and, separately, for the title.
   const photoPress = usePress()
   const titlePress = usePress()
 
@@ -106,20 +139,27 @@ function LoadedCard(p: LoadedProps) {
       mounted.current = false
     }
   }, [])
+  // A new photo was passed in: the photo will change its state to loading (or missing if there's none).
   useEffect(() => setImage(p.imageSrc ? 'loading' : 'missing'), [p.imageSrc])
 
+  // Move to cart tapped.
   const moveToCart = async () => {
     if (!p.onMoveToCart) return
+    // The Move to cart button will change its state to loading (spinner).
     setMoving(true)
     try {
       await p.onMoveToCart()
     } finally {
+      // The request finished (worked or failed): the button will change its state back to default.
+      // On success the list then removes the card and shows a toast with Undo.
       if (mounted.current) setMoving(false)
     }
   }
 
+  // The photo state to show (the States page can force "loading").
   const imageState = p.forceState === 'image-loading' ? 'loading' : image
 
+  // The stock line: "Currently unavailable" (unavailable), "Only N left" (low stock) or "In Stock", then "· FREE Returns".
   const statusLine = p.unavailable ? (
     <span className={styles.problem}>Currently unavailable</span>
   ) : (
@@ -136,6 +176,7 @@ function LoadedCard(p: LoadedProps) {
     </>
   )
 
+  // The line under the title: a price change if there is one, otherwise social proof, otherwise nothing.
   const secondLine = p.priceChange ? (
     <p className={p.priceChange.direction === 'down' ? styles.priceDropped : styles.secondary}>
       Price {p.priceChange.direction === 'down' ? 'dropped' : 'went up'} {p.priceChange.amount} since you saved it
@@ -145,6 +186,7 @@ function LoadedCard(p: LoadedProps) {
   ) : null
 
   return (
+    // Unavailable look (faded photo) when the item is unavailable.
     <article className={`${styles.card} ${p.unavailable ? styles.unavailable : ''}`}>
       <div className={styles.content}>
         {/* Photo opens the product too; the title is the keyboard/screen-reader route, so this is skipped. */}
@@ -152,27 +194,36 @@ function LoadedCard(p: LoadedProps) {
           type="button"
           tabIndex={-1}
           aria-hidden="true"
+          // Pressed photo look (dims): while a finger is down on it, or forced for the States page.
           className={`${styles.photo} ${styles.photoButton} ${
             photoPress.pressed || p.forceState === 'pressed-photo' ? styles.pressed : ''
           }`}
+          // A tap on the photo opens the product page.
           onClick={p.onOpen}
+          // Finger down / up on the photo: it will change its state to pressed / back to default.
           {...photoPress.handlers}
         >
           {imageState === 'missing' ? (
+            // Missing image state: a small picture icon on the gray box.
             <svg className={styles.missingIcon} viewBox="0 0 24 24" width="24" height="24" fill="none">
               <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" />
               <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" strokeWidth="2" />
               <path d="M21 15l-5-5L5 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           ) : (
+            // Image loading state: the photo is invisible on the gray box until it has downloaded,
+            // then .imageLoaded fades it in.
             <img
               className={`${styles.image} ${imageState === 'loaded' ? styles.imageLoaded : ''}`}
               src={p.forceState === 'image-loading' ? undefined : p.imageSrc}
               alt=""
+              // If the photo was already downloaded (e.g. cached), the photo will change its state to loaded straight away.
               ref={(img) => {
                 if (img?.complete && img.naturalWidth > 0 && image === 'loading') setImage('loaded')
               }}
+              // Photo finished downloading: the photo will change its state to loaded (fades in).
               onLoad={() => setImage('loaded')}
+              // Photo failed to download: the photo will change its state to missing (picture icon).
               onError={() => setImage('missing')}
             />
           )}
@@ -183,8 +234,11 @@ function LoadedCard(p: LoadedProps) {
             <button
               type="button"
               ref={p.titleRef}
+              // Pressed title look (fades): while a finger is down on it, or forced for the States page.
               className={`${styles.title} ${titlePress.pressed || p.forceState === 'pressed-title' ? styles.pressed : ''}`}
+              // A tap on the title opens the product page.
               onClick={p.onOpen}
+              // Finger down / up on the title: it will change its state to pressed / back to default.
               {...titlePress.handlers}
             >
               {p.title}
@@ -215,7 +269,9 @@ function LoadedCard(p: LoadedProps) {
           size="sm"
           label="Move to cart"
           className={styles.moveToCart}
+          // Unavailable items: Move to cart is disabled.
           disabled={p.unavailable}
+          // Spinner while moving to cart.
           loading={moving}
           onClick={moveToCart}
         />

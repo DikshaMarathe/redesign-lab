@@ -7,6 +7,11 @@
 
   Usage:
     <BottomNav />
+
+  What it is: the tab bar at the bottom of the screen, kept exactly as in the original Amazon app.
+  States: none. Nothing in it can be tapped or focused in this demo.
+  Cart is always the current item. The current item never changes.
+  There is no hover state: the design is mobile only.
 */
 import homeIcon from './assets/home.svg'
 import userIcon from './assets/user.svg'
@@ -18,7 +23,7 @@ import styles from './BottomNav.module.css'
 const items = [
   { label: 'Home', icon: homeIcon },
   { label: 'You', icon: userIcon },
-  { label: 'Cart', icon: cartIcon, current: true },
+  { label: 'Cart', icon: cartIcon, current: true }, // Cart is the current item.
   { label: 'Browse', icon: menuIcon },
   { label: 'Alexa', icon: alexaIcon },
 ]
@@ -28,6 +33,7 @@ export function BottomNav() {
     <div className={styles.nav}>
       <ul className={styles.list}>
         {items.map(({ label, icon, current }) => (
+          // aria-current tells screen readers which item is the current page.
           <li key={label} className={styles.item} aria-current={current ? 'page' : undefined}>
             <img className={styles.icon} src={icon} alt="" />
             <span className={styles.label}>{label}</span>

@@ -1,3 +1,9 @@
+/*
+  Button styles. Every state has its own class, added by Button.tsx:
+  .pressed (finger down), .focus / :focus-visible (keyboard), .disabled, .loading.
+  The success state ("✓ Added") needs no class: Button.tsx swaps the label for the check and "Added".
+*/
+
 .button {
   position: relative;
   display: inline-flex;
@@ -53,7 +59,7 @@
   inset: -4px;
 }
 
-/* Variants */
+/* Variants (not states): primary = yellow main action, secondary = outlined, tertiary = text only. */
 .primary {
   background-color: var(--color-button-primary-bg);
 }
@@ -67,7 +73,8 @@
   color: var(--color-button-tertiary-text);
 }
 
-/* Pressed */
+/* State: pressed. Added by Button.tsx while a finger is down on the button.
+   The button shrinks slightly; each variant also darkens its background. */
 .pressed {
   transform: scale(0.97);
 }
@@ -85,7 +92,8 @@
   background-color: var(--color-button-tertiary-bg-pressed);
 }
 
-/* Focus: keyboard only */
+/* State: focus. Keyboard only: a blue ring when the button is reached with Tab.
+   A tap never shows the ring (plain :focus is turned off, :focus-visible turns it on). */
 .button:focus {
   outline: none;
 }
@@ -97,13 +105,14 @@
     0 0 0 4px var(--color-focus-ring);
 }
 
-/* Disabled: 40% opacity, no press response */
+/* State: disabled. Added when the parent passes disabled: 40% opacity, no press response. */
 .disabled {
   opacity: 0.4;
   cursor: default;
 }
 
-/* Loading: label stays (invisible) to keep the width; spinner sits on top */
+/* State: loading. Added when the parent passes loading (primary only).
+   The label stays (invisible) to keep the width; the spinner sits on top. */
 .loading {
   cursor: default;
 }
@@ -130,6 +139,7 @@
   display: block;
 }
 
+/* The loading spinner, centred on the button. It spins until loading is turned off. */
 .spinner {
   position: absolute;
   top: 50%;
@@ -155,6 +165,7 @@
   }
 }
 
+/* Reduced-motion replacement for spinning: the spinner fades in and out instead. */
 @keyframes pulse {
   50% {
     opacity: 0.3;

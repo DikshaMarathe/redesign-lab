@@ -1,3 +1,9 @@
+/*
+  WaysToSaveCard styles. Row states are classes added by WaysToSaveCard.tsx:
+  .pressed (finger down on a row) and .focus / :focus-visible (keyboard).
+  The hidden-while-loading state needs no style: the card renders nothing.
+*/
+
 .card {
   display: flex;
   flex-direction: column;
@@ -35,11 +41,12 @@
   transition: background-color 100ms ease-out;
 }
 
-/* Row pressed: background turns light gray. */
+/* State: row pressed. Added while a finger is down on a row: its background turns light gray. */
 .pressed {
   background-color: var(--color-button-tertiary-bg-pressed);
 }
 
+/* State: row focus. Keyboard only: a ring around the row when it is reached with Tab (never on tap). */
 .row:focus {
   outline: none;
 }

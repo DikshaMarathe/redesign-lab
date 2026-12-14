@@ -1,3 +1,9 @@
+/*
+  SavedItemCard styles. States are classes added by SavedItemCard.tsx:
+  .pressed (finger down on the photo or title), :focus-visible on the title (keyboard), .unavailable,
+  .imageLoaded (photo arrived), .skeleton (placeholder while loading).
+*/
+
 .card {
   display: flex;
   flex-direction: column;
@@ -38,6 +44,7 @@
   transition: filter 100ms ease-out;
 }
 
+/* State: image loading. The photo starts invisible on the gray box... */
 .image {
   position: absolute;
   inset: 0;
@@ -48,10 +55,12 @@
   transition: opacity 200ms ease-out;
 }
 
+/* ...and fades in when it has downloaded (SavedItemCard.tsx adds .imageLoaded). */
 .imageLoaded {
   opacity: 1;
 }
 
+/* State: unavailable. The photo is shown at half strength. */
 .unavailable .image {
   opacity: 0;
 }
@@ -60,12 +69,13 @@
   opacity: 0.5;
 }
 
+/* State: missing image. A small picture icon in the middle of the gray box. */
 .missingIcon {
   width: 24px;
   height: 24px;
 }
 
-/* Pressed (photo or title): that area dims slightly. */
+/* State: pressed. Added while a finger is down on the photo (it dims slightly) or the title (it fades). */
 .pressed {
   filter: brightness(0.94);
 }
@@ -109,6 +119,7 @@
   transition: opacity 100ms ease-out;
 }
 
+/* State: focus. Keyboard only: a ring around the title when it is reached with Tab (never on tap). */
 .title:focus {
   outline: none;
 }
@@ -128,6 +139,7 @@
   color: var(--color-text-secondary);
 }
 
+/* "Price dropped ... since you saved it" in green. ("Went up" uses the gray .secondary style.) */
 .priceDropped {
   font: var(--text-small);
   color: var(--color-text-success);
@@ -157,6 +169,7 @@
   color: var(--color-text-success);
 }
 
+/* State: low stock ("Only N left") or unavailable ("Currently unavailable"), in red. */
 .problem {
   font: var(--text-label);
   color: var(--color-text-deal);
@@ -208,7 +221,7 @@
   min-width: 0;
 }
 
-/* ---------- Loading placeholder ---------- */
+/* ---------- State: placeholder (loading). Gray blocks stand in for the photo, text and buttons. ---------- */
 .skeleton .photo,
 .bone {
   background: var(--color-bg-divider);

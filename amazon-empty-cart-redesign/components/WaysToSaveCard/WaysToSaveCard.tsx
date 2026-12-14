@@ -9,6 +9,20 @@
     <WaysToSaveCard offers={['prime']} ... />                                  // already has the card
     <WaysToSaveCard offers={[]} />                                             // has both: renders nothing
     <WaysToSaveCard loading />                                                 // hidden until offers load
+
+  Kinds of card (set by which offers are passed):
+  - Both offers:        Prime row, a divider, then the Amazon Visa row.
+  - Prime member:       offers={['card']}. Only the Visa row.
+  - Has the card:       offers={['prime']}. Only the Prime row.
+  - Has both:           offers={[]}. The whole card is hidden (renders nothing).
+
+  States:
+  - Hidden while loading: loading is passed. Nothing renders, so the card doesn't pop in late.
+  - Default:     the rows at rest.
+  - Row pressed: a finger is down on a row. That row's background turns light gray.
+  - Row focus:   a row was reached with the keyboard (Tab). A blue ring appears around it.
+  Tapping a row opens its offer (onOpenPrime / onOpenCard).
+  There is no hover state: the design is mobile only.
 */
 import { useId, useState, type PointerEvent, type ReactNode } from 'react'
 import chevronIcon from './assets/chevron-right.svg'
@@ -35,8 +49,10 @@ export function WaysToSaveCard({
   forceState,
 }: WaysToSaveCardProps) {
   const titleId = useId()
+  // Hidden while loading, or when there are no offers to show: the card renders nothing.
   if (loading || offers.length === 0) return null
 
+  // One row per offer, in the order given.
   const rows = offers.map((offer) =>
     offer === 'prime' ? (
       <OfferRow
@@ -63,6 +79,7 @@ export function WaysToSaveCard({
       <h2 id={titleId} className={styles.title}>
         Ways to save money and time
       </h2>
+      {/* A divider goes between rows (only when both offers show). */}
       {rows.flatMap((row, i) => (i === 0 ? [row] : [<hr key={`divider-${i}`} className={styles.divider} />, row]))}
     </section>
   )
@@ -76,12 +93,18 @@ type OfferRowProps = {
   forceState?: 'pressed' | 'focus'
 }
 
+// One offer row. The whole row is a single button.
 function OfferRow({ logo, title, link, onClick, forceState }: OfferRowProps) {
+  // Pressed state: true while a finger is down on the row.
   const [pressed, setPressed] = useState(false)
+  // The row will change its state back to default (finger lifted, slid off, or the touch was cancelled).
   const release = () => setPressed(false)
+  // Each line adds the look for one state when that state is on.
   const className = [
     styles.row,
+    // Pressed look (light gray background): while a finger is down, or forced for the States page.
     (pressed || forceState === 'pressed') && styles.pressed,
+    // Focus ring forced for the States page (real keyboard focus is handled in the CSS).
     forceState === 'focus' && styles.focus,
   ]
     .filter(Boolean)
@@ -91,10 +114,13 @@ function OfferRow({ logo, title, link, onClick, forceState }: OfferRowProps) {
     <button
       type="button"
       className={className}
+      // A tap opens this offer.
       onClick={onClick}
+      // Finger down: the row will change its state to pressed (right-clicks are ignored).
       onPointerDown={(e: PointerEvent) => {
         if (e.pointerType !== 'mouse' || e.button === 0) setPressed(true)
       }}
+      // Finger lifted, slid off, or touch cancelled: the row will change its state back to default.
       onPointerUp={release}
       onPointerLeave={release}
       onPointerCancel={release}

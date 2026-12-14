@@ -1,3 +1,9 @@
+/*
+  Toast styles. The animation states are classes added by Toast.tsx:
+  .enter (just added, below its spot and invisible), .shown (in place), .exit (leaving).
+  Dragging is styled inline by Toast.tsx, following the finger.
+*/
+
 /* ---------- Visual ---------- */
 .toast {
   display: flex;
@@ -44,6 +50,7 @@
   inset: -12px calc(-1 * var(--space-12));
 }
 
+/* State: Undo focus. Keyboard only: a ring appears when Undo is reached with Tab (never on tap). */
 .undo:focus {
   outline: none;
 }
@@ -65,6 +72,7 @@
   pointer-events: none;
 }
 
+/* Wraps the toast so it can animate between states and be swiped. */
 .motion {
   pointer-events: auto;
   touch-action: none;
@@ -75,16 +83,19 @@
     opacity 200ms ease-out;
 }
 
+/* State: entering. The toast starts just below its spot, invisible. */
 .enter {
   opacity: 0;
   transform: translateY(100%);
 }
 
+/* State: shown. In place and fully visible; it slides up into here from .enter. */
 .shown {
   opacity: 1;
   transform: none;
 }
 
+/* State: leaving. Slides down and fades out (after a swipe, Toast.tsx sends it the swipe's way instead). */
 .exit {
   opacity: 0;
   transform: translateY(100%);
@@ -104,6 +115,7 @@
   }
 }
 
+/* Hidden from view but read by screen readers. */
 .srOnly {
   position: absolute;
   width: 1px;

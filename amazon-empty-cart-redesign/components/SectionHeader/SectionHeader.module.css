@@ -1,3 +1,5 @@
+/* SectionHeader styles. The only state is keyboard focus on the link (below). */
+
 .header {
   display: flex;
   align-items: center;
@@ -32,6 +34,7 @@
   inset: -12px calc(-1 * var(--space-8));
 }
 
+/* State: link focus. Keyboard only: a ring around the link when it is reached with Tab (never on tap). */
 .link:focus {
   outline: none;
 }

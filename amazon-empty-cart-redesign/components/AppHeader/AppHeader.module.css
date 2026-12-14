@@ -1,3 +1,5 @@
+/* AppHeader styles. It has no states; the only variation is the current tab (.current). */
+
 .header {
   display: flex;
   flex-direction: column;
@@ -29,6 +31,7 @@
   height: 24px;
 }
 
+/* Placeholder text in the search field ("Search or ask a question"). */
 .placeholder {
   flex: 1;
   min-width: 0;
@@ -56,6 +59,7 @@
   font: var(--text-body-regular);
 }
 
+/* The current tab (Cart): white and bold. It never changes in this demo. */
 .current {
   font: var(--text-body-bold);
 }
@@ -66,6 +70,7 @@
   opacity: 0;
 }
 
+/* The current tab's underline. */
 .current .indicator {
   opacity: 1;
 }
