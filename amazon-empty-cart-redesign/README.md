@@ -8,7 +8,7 @@
 
 | Before | After |
 | :---: | :---: |
-| ![Original Amazon empty cart screen](../imgs/amazon%20empty%20cart%20old.png) | ![Redesigned Amazon empty cart screen](../imgs/amazon%20empty%20cart%20redesigned.png) |
+| ![Original Amazon empty cart screen](../imgs/old%20design.png) | ![Redesigned Amazon empty cart screen](../imgs/amazon%20empty%20cart%20redesigned.png) |
 
 ## What changed and why
 
