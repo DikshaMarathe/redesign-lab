@@ -1,1 +1,1 @@
-export { DemoButton, DemoSwitch, DemoToggle } from './DemoControls'
+export { DemoButton, DemoLink, DemoSwitch, DemoToggle } from './DemoControls'

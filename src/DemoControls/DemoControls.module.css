@@ -14,6 +14,16 @@
   cursor: pointer;
 }
 
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--shell-color-cta-bg);
+  background: var(--shell-color-cta-bg);
+  color: var(--shell-color-cta-text);
+  text-decoration: none;
+}
+
 .option[aria-pressed='true'] {
   border-color: var(--shell-color-text);
   background: var(--shell-color-text);

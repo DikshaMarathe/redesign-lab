@@ -5,7 +5,9 @@
     <DemoSwitch label="View" value={view} options={[['screen', 'Screen'], ['states', 'States']]} onChange={setView} />
     <DemoToggle label="Simulate error" checked={fail} onChange={setFail} />
     <DemoButton label="Reset" onClick={reset} />
+    <DemoLink label="All components" to="components" />
 */
+import { Link } from 'react-router-dom'
 import styles from './DemoControls.module.css'
 
 type DemoSwitchProps<T extends string> = {
@@ -58,5 +60,19 @@ export function DemoButton({ label, onClick }: DemoButtonProps) {
     <button type="button" className={styles.option} onClick={onClick}>
       {label}
     </button>
+  )
+}
+
+type DemoLinkProps = {
+  label: string
+  to: string
+}
+
+/** Looks like DemoButton but goes to another page. */
+export function DemoLink({ label, to }: DemoLinkProps) {
+  return (
+    <Link className={`${styles.option} ${styles.link}`} to={to}>
+      {label}
+    </Link>
   )
 }

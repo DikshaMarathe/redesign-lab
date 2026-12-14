@@ -13,6 +13,8 @@
   --shell-color-border: #d6d6dc;
   --shell-color-focus: #1a5fd6;
   --shell-color-frame: #1c1c1e;
+  --shell-color-cta-bg: #1c1c1e; /* almost black, for the one main link in the demo controls */
+  --shell-color-cta-text: #ffffff;
   --shell-space-1: 4px;
   --shell-space-2: 8px;
   --shell-space-3: 12px;

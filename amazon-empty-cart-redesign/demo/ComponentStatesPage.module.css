@@ -1,0 +1,225 @@
+/* Component states page: minimal, built on the Amazon tokens. Full page width, no phone frame. */
+
+.page {
+  /* Real mobile width for full-width components: the 390px design minus 16px side margins. */
+  --phone-content-width: calc(var(--shell-phone-width) - 2 * var(--space-16));
+  /* Column for small states (Button), as wide as a ProductCard so rows line up. */
+  --column-width: 168px;
+
+  min-height: 100dvh;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font: var(--text-body-regular);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-16) var(--space-16) var(--space-24);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: var(--text-body-bold);
+  color: var(--color-text-link);
+  text-decoration: none;
+}
+
+.title {
+  margin: 0;
+  font: var(--text-heading-section);
+}
+
+.disclaimer {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Layout: tabs on top (narrow), list on the left (wide) ---------- */
+
+.layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav {
+  border-bottom: 1px solid var(--color-border-default);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navList {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-8) var(--space-16);
+  list-style: none;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-sm);
+  font: var(--text-body-regular);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navItem[aria-current='page'] {
+  background: var(--color-bg-subtle);
+  font: var(--text-body-bold);
+  color: var(--color-text-primary);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-24) var(--space-16) var(--space-40);
+}
+
+@media (min-width: 768px) {
+  .layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    flex: none;
+    width: 220px;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border-default);
+    overflow: visible;
+  }
+
+  .navList {
+    flex-direction: column;
+    padding: var(--space-24) var(--space-12);
+  }
+
+  .main {
+    padding: var(--space-24) var(--space-32) var(--space-40);
+  }
+}
+
+/* ---------- Selected component ---------- */
+
+.name {
+  margin: 0;
+  font: var(--text-heading-section);
+}
+
+.description {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-secondary);
+}
+
+.code {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text-link);
+  text-decoration: none;
+}
+
+.group {
+  margin-top: var(--space-32);
+}
+
+.groupTitle {
+  margin: 0 0 var(--space-16);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-bg-divider);
+  font: var(--text-heading-h2);
+}
+
+/* Each state keeps its real size; cells wrap to fill the page width. */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-32) var(--space-24);
+}
+
+.grid + .grid {
+  margin-top: var(--space-24);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+}
+
+.columnWidth {
+  width: var(--column-width);
+}
+
+.phoneWidth {
+  width: var(--phone-content-width);
+}
+
+.specimen {
+  display: flex;
+}
+
+.phoneWidth .specimen {
+  display: block;
+}
+
+.label {
+  max-width: var(--phone-content-width);
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+/* A state that shows nothing on screen (e.g. hidden while loading). */
+.nothing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88px;
+  border: 1px dashed var(--color-border-default);
+  border-radius: var(--radius-md);
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Focus: keyboard only ---------- */
+
+.back:focus,
+.navItem:focus,
+.code:focus {
+  outline: none;
+}
+
+.back:focus-visible,
+.navItem:focus-visible,
+.code:focus-visible {
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 0 0 2px var(--color-bg-page),
+    0 0 0 4px var(--color-focus-ring);
+}

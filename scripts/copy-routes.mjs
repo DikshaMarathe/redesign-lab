@@ -6,7 +6,7 @@
 */
 import { copyFileSync, mkdirSync } from 'node:fs'
 
-const routes = ['amazon-empty-cart-redesign']
+const routes = ['amazon-empty-cart-redesign', 'amazon-empty-cart-redesign/components']
 
 for (const route of routes) {
   mkdirSync(`dist/${route}`, { recursive: true })
